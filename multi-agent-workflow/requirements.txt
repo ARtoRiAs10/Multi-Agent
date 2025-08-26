@@ -1,0 +1,7 @@
+# requirements.txt
+crewai==0.28.8
+crewai-tools==0.1.6
+python-dotenv==1.0.0
+langchain_community==0.0.31
+duckduckgo-search==5.3.1b1 # Add this line
+# curl -fsSL https://ollama.com/install.sh | sh
