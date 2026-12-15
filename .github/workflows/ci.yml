@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e . -r requirements-dev.txt
+      - run: ruff check .
+      - run: PYTHONPATH=src python -m pytest -q
+      - run: PYTHONPATH=. python benchmarks/bench.py
+      - run: PYTHONPATH=src python -m multi_agent.cli --offline --no-remember 2>/dev/null || PYTHONPATH=src python -m multi_agent.cli --offline >/dev/null && echo offline-cli-ok
